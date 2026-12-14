@@ -27,6 +27,10 @@ Write the summary to a file instead of the console:
 csv-summary data\your-dataset.csv --output summary.json
 ```
 
+The output path may be nested; parent directories will be created automatically.
+The generated JSON includes row and column counts, column names and data types,
+missing-value counts, and descriptive statistics for each column.
+
 Run the test suite with:
 
 ```powershell
