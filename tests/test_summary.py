@@ -9,7 +9,7 @@ def test_summarize_csv_reports_schema_missing_values_and_statistics(tmp_path):
     csv_path = tmp_path / "sample.csv"
     pd.DataFrame(
         {
-            "score": [10, 20, None],
+            "score": [40, 20, None],
             "group": ["A", "B", "B"],
         }
     ).to_csv(csv_path, index=False)
@@ -20,5 +20,5 @@ def test_summarize_csv_reports_schema_missing_values_and_statistics(tmp_path):
     assert summary["columns"] == 2
     assert summary["column_names"] == ["score", "group"]
     assert summary["missing_values"] == {"score": 1, "group": 0}
-    assert summary["descriptive_statistics"]["score"]["mean"] == 15
+    assert summary["descriptive_statistics"]["score"]["mean"] == 30
     json.dumps(summary)
